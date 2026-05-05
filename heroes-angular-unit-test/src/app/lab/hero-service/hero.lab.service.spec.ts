@@ -1,6 +1,8 @@
+
 import { TestBed } from '@angular/core/testing';
 import { HeroServiceForLab } from './hero.lab.service';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { IHero } from '../../models/ihero';
 
 describe('hero service (for lab) http testing:', () => {
@@ -11,8 +13,7 @@ describe('hero service (for lab) http testing:', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [HeroServiceForLab],
+      providers: [HeroServiceForLab, provideHttpClient(), provideHttpClientTesting()],
     });
 
     service = TestBed.inject(HeroServiceForLab);

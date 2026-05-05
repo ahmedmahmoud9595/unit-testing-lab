@@ -6,10 +6,10 @@ describe('Status component', () => {
   let fixture: ComponentFixture<Status>;
   let button: HTMLButtonElement;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [Status],
-    });
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Status],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Status);
     component = fixture.componentInstance;
@@ -19,11 +19,11 @@ describe('Status component', () => {
   });
 
   it('should render initial status as "♥ 0" and button not liked', () => {
-    expect(button.textContent).toContain('♥');
-    expect(button.textContent).toContain('0');
+    expect(button.textContent).toContain("♥");
+    expect(button.textContent).toContain("0");
 
-    expect(component.isLiked()).toBeFalse();
-    expect(button.classList.contains('liked')).toBeFalse();
+    expect(component.isLiked()).toBe(false);
+    expect(button.classList.contains("liked")).toBe(false);
   });
 
   it('should increment status to 1 and mark button as liked when clicked once', () => {
@@ -31,10 +31,10 @@ describe('Status component', () => {
     fixture.detectChanges();
 
     expect(component.status()).toBe(1);
-    expect(component.isLiked()).toBeTrue();
+    expect(component.isLiked()).toBe(true);
 
-    expect(button.textContent).toContain('1');
-    expect(button.classList.contains('liked')).toBeTrue();
+    expect(button.textContent).toContain("1");
+    expect(button.classList.contains("liked")).toBe(true);
   });
 
   it('should decrement status back to 0 and remove liked class when clicked twice', () => {
@@ -43,9 +43,9 @@ describe('Status component', () => {
     fixture.detectChanges();
 
     expect(component.status()).toBe(0);
-    expect(component.isLiked()).toBeFalse();
+    expect(component.isLiked()).toBe(false);
 
-    expect(button.textContent).toContain('0');
-    expect(button.classList.contains('liked')).toBeFalse();
+    expect(button.textContent).toContain("0");
+    expect(button.classList.contains("liked")).toBe(false);
   });
 });
